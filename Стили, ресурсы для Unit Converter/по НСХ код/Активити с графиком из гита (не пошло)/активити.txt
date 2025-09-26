@@ -1,0 +1,88 @@
+package com.example.pressureconverter
+
+import android.os.Bundle
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.github.mikephil.charting.charts.LineChart
+import com.github.mikephil.charting.components.XAxis
+import com.github.mikephil.charting.components.YAxis
+import com.github.mikephil.charting.data.Entry
+import com.github.mikephil.charting.data.LineData
+import com.github.mikephil.charting.data.LineDataSet
+
+class NSHActivity : AppCompatActivity() {
+
+    private lateinit var sensorSpinner: Spinner
+    private lateinit var chart: LineChart
+    private lateinit var recyclerView: RecyclerView
+
+    private val sensors = listOf(
+        SensorNSH("Pt100", "Ом", pt100Points),
+        SensorNSH("Термопара K", "мВ", thermocoupleKPoints)
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_nsh)
+
+        sensorSpinner = findViewById(R.id.sensorSpinner)
+        chart = findViewById(R.id.lineChart)
+        recyclerView = findViewById(R.id.recyclerView)
+
+        sensorSpinner.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_dropdown_item,
+            sensors.map { it.name }
+        )
+
+        sensorSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>, view: android.view.View?, position: Int, id: Long
+            ) {
+                val selectedSensor = sensors[position]
+                showChart(selectedSensor)
+                recyclerView.adapter = NSHAdapter(selectedSensor.points, selectedSensor.unit)
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        recyclerView.layoutManager = LinearLayoutManager(this)
+    }
+
+    private fun showChart(sensor: SensorNSH) {
+        val entries = sensor.points.map { Entry(it.temperature.toFloat(), it.value.toFloat()) }
+        val dataSet = LineDataSet(entries, sensor.name).apply {
+            setDrawCircles(false)
+            color = android.graphics.Color.BLUE
+            lineWidth = 2f
+        }
+
+        chart.data = LineData(dataSet)
+        chart.xAxis.position = XAxis.XAxisPosition.BOTTOM
+        chart.axisRight.isEnabled = false
+        chart.description.isEnabled = false
+        chart.invalidate()
+    }
+}
+
+// Пример данных
+val pt100Points = listOf(
+    NSHPoint(-50.0, 80.31),
+    NSHPoint(0.0, 100.00),
+    
+    NSHPoint(50.0, 119.40), 
+    NSHPoint(100.0, 138.50),
+    NSHPoint(150.0, 157.31)
+)
+
+val thermocoupleKPoints = listOf(
+    NSHPoint(0.0, 0.0), NSHPoint(100.0, 4.10), NSHPoint(200.0, 8.14), NSHPoint(300.0, 12.21), NSHPoint(400.0, 16.33)
+)
+
+// Модель
+data class NSHPoint(val temperature: Double, val value: Double)
+
+data class SensorNSH(val name: String, val unit: String, val points: List<NSHPoint>)

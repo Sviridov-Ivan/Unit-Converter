@@ -1,0 +1,18 @@
+build.grable.kts
+
+
+ implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+
+
+
+settings.grable.kts
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://jitpack.io") // <-- Это нужно для MPAndroidChart
+    }
+}

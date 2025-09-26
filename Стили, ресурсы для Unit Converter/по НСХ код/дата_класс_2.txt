@@ -1,0 +1,10 @@
+data class SensorNSH(val name: String, val unit: String, val points: List<NSHPoint>)
+
+
+data class NSHPoint(val temperature: Double, val value: Double)
+
+data class SensorNSH(
+    val name: String,
+    val unit: String, // м¬ или ќм
+    val points: List<NSHPoint>
+)

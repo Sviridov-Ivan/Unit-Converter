@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Главная -->
+    <dimen name="layout_name_settings">4dp</dimen>
+    <dimen name="title_main_start_bottom">12dp</dimen>
+    <dimen name="title_main_top">10dp</dimen>
+    <dimen name="between_icon_and_text">1dp</dimen>
+    <dimen name="radius_corner_main_buttons">16dp</dimen>
+    <dimen name="between_buttons">8dp</dimen>
+
+
+
+    <!-- Конвертер + калькулятор-->
+    <dimen name="linear_padding">16dp</dimen>
+    <dimen name="linear_lay_margin_padding">4dp</dimen>
+    <dimen name="size_arrow_back_to_main">48dp</dimen>
+    <dimen name="size_text_convert_title">22sp</dimen>
+    <dimen name="text_convert_title_padding_left">16dp</dimen>
+    
+    <dimen name="edit_text_convert_drawable_padding">8.5dp</dimen>
+    <dimen name="edit_text_convert_size">22sp</dimen>
+    <dimen name="edit_text_convert_padding">16dp</dimen>
+
+    <dimen name="spinner_convert_padding">12dp</dimen>
+    <dimen name="spinner_convert_margin_top">12dp</dimen>
+    
+    <dimen name="converter_button_pressure_size">18sp"</dimen>
+     
+    <dimen name="converter_result_margin_top">8dp</dimen>
+    <dimen name="converter_result_text_size">18sp</dimen>
+
+</resources>

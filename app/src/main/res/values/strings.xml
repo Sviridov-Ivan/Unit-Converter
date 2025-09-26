@@ -1,0 +1,87 @@
+<resources>
+    <!-- Основной экран -->
+    <string name="app_name">CMIaA professionals</string>
+    <string name="converter">Конвертер давления и температуры</string>
+    <string name="calculator">Немного электрики</string>
+    <string name="nsh">НСХ для датчиков температуры</string>
+    <string name="settings">Настройки</string>
+    <string name="main_version">v1.0.0</string>
+
+    <string-array name="pressure_units">
+        <item>Паскаль</item>
+        <item>Бар</item>
+        <item>Атм</item>
+        <item>мм рт.ст.</item>
+        <item>мм вод.ст.</item>
+        <item>psi</item>
+        <item>кгс/см²</item>
+        <item>кг/м²</item>
+    </string-array>
+
+    <string-array name="mediums">
+        <item>Вода</item>
+        <item>Воздух</item>
+        <item>Газ</item>
+        <item>Мазут</item>
+    </string-array>
+
+    <string-array name="temperature_units">
+        <item>Цельсий</item>
+        <item>Фаренгейт</item>
+        <item>Кельвин</item>
+    </string-array>
+
+    <!-- Конвертер -->
+    <string name="title_converter">Конвертер</string>
+    <string name="edit_text_input_value_hint">Введите давление</string>
+    <string name="converter_button_pressure_text">Конвертировать давление</string>
+    <string name="converter_result_text">Результат:</string>
+    <string name="converter_edit_text_temp_hint">Введите температуру</string>
+    <string name="converter_button_temperature_text">Конвертировать температуру</string>
+
+    <!-- Калькулятор электрической мощности -->
+    <string name="title_electric_calculator">Расчет электрики</string>
+    <string name="electric_calculator_input_power">Мощность, кВт</string>
+    <string name="electric_calculator_input_voltage">Напряжение, В</string>
+    <string name="electric_calculator_result_text">Результат появится здесь</string>
+    <string name="electric_calculator_count_text">Рассчитать</string>
+    <string name="electric_calculator_input_cos">cos phi</string>
+
+    <string-array name="phase_types">
+        <item>1 фаза</item>
+        <item>3 фазы</item>
+    </string-array>
+
+    <string-array name="material_types">
+        <item>Медь</item>
+        <item>Алюминий</item>
+    </string-array>
+
+    <!-- Экран настроек -->
+    <string name="settings_button">Настройки</string>
+
+    <string name="share_app">Поделиться приложением</string>
+
+    <string name="support">Написать в поддержку</string>
+
+    <string name="agreement">Пользовательское соглашение</string>
+    <!-- Активити настроек -->
+    <string name="link_to_the_course">https://practicum.yandex.kz/profile/android-developer-plus/</string>
+    <string name="support_email">sviridov_ivan@mail.ru</string>
+    <string name="email_subject">Сообщение разработчику приложения Helper КИПовца</string>
+    <string name="email_body">Спасибо разработчику за крутое приложение!</string>
+    <string name="agreememt_yap">https://t.me/Ivan_Sviridov_razRab</string>
+    <string name="dialog_choice_title">Поделиться ссылкой на курс Android-разработчик через:</string>
+
+
+    <!-- Item NSH Point -->
+    <string name="temperature_nsh_point">Температура</string>
+    <string name="value_nsh_point">Значение</string>
+
+    <!-- Activity_nsh -->
+    <string name="title_nsh_activity">НСХ для датчиков температур</string>
+    <string name="title_table_nsh_activity">Таблица НСХ</string>
+
+    <!-- Content description -->
+    <string name="arrow_back_content_description">Стрелка для возврата на предыдущий экран</string>
+</resources>

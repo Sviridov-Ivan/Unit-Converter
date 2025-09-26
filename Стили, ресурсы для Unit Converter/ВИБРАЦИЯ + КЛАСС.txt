@@ -1,0 +1,485 @@
+﻿Отличная идея 👍 Добавим вибрацию при завершении таймера.
+
+📌 Как работает вибрация в Android
+
+Используем Vibrator (старый API) или VibratorManager (с API 31+).
+
+Чтобы приложение могло вибрировать, нужно разрешение:
+
+<uses-permission android:name="android.permission.VIBRATE" />
+
+🔧 Реализация в MainActivity
+
+Добавь импорт:
+
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+
+
+Создаём метод для вибрации:
+
+private fun vibrate() {
+    val vibrator = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        val vibratorManager = getSystemService(VibratorManager::class.java)
+        vibratorManager?.defaultVibrator
+    } else {
+        @Suppress("DEPRECATION")
+        getSystemService(VIBRATOR_SERVICE) as Vibrator
+    }
+
+    vibrator?.let {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            it.vibrate(VibrationEffect.createOneShot(300, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            @Suppress("DEPRECATION")
+            it.vibrate(300)
+        }
+    }
+}
+
+
+Вызови этот метод в колбэке onFinish у TimerController:
+
+timer = TimerController(
+    onTick = { min, sec ->
+        secondsLeftTextView.text = String.format("%d:%02d", min, sec)
+    },
+    onFinish = {
+        secondsLeftTextView.text = "Done!"
+        startTimerButton.isEnabled = true
+        pauseResumeButton.isEnabled = false
+        showMessage("Done!")
+        vibrate()   // 🚀 вибрация при завершении
+    }
+)
+
+✅ Что получаем
+
+После завершения таймера показывается Done!, сообщение через Toast и короткая вибрация устройства (~300 мс).
+
+Работает на всех Android-версиях (API 21+).
+
+Хочешь, я помогу сделать настройку, чтобы пользователь сам выбирал — нужна ли вибрация или нет (например, через CheckBox или Switch)?
+
+Вы сказали:
+а можно ли создать класс или файл по вибрации, чтобы его использовать для различных случаев, меняя лишь время вибрирования
+ChatGPT сказал:
+
+Да, 👍 так даже правильнее — вынести в отдельный утилитный класс работу с вибрацией. Тогда можно будет вызывать его в разных местах, меняя только длительность.
+
+📦 Пример утилитного класса
+
+Создай новый файл VibrationHelper.kt:
+
+package com.example.sprint14timer
+
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+
+object VibrationHelper {
+
+    fun vibrate(context: Context, durationMs: Long = 300) {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = context.getSystemService(VibratorManager::class.java)
+            vibratorManager?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
+            } else {
+                @Suppress("DEPRECATION")
+                it.vibrate(durationMs)
+            }
+        }
+    }
+}
+
+📝 Использование в MainActivity
+
+Теперь в onFinish достаточно вызвать:
+
+VibrationHelper.vibrate(this, 500) // вибрация 500 мс
+
+
+или короткая:
+
+VibrationHelper.vibrate(this) // по умолчанию 300 мс
+
+
+✅ Преимущества:
+
+Код вибрации в одном месте.
+
+Можно переиспользовать в разных экранах/проектах.
+
+Легко менять дефолтное время вибрации или добавить разные шаблоны (короткая/длинная/двойная).
+
+Хочешь, я покажу, как расширить этот класс, чтобы он умел делать паттерны вибраций (например, "короткая-длинная")?
+
+Вы сказали:
+не совсем тебя понял
+ChatGPT сказал:
+
+Понял 🙂 Давай разберём подробнее.
+
+Ты хочешь, чтобы у тебя был один класс для вибрации, и в разных случаях (например, таймер закончился, ошибка, уведомление) можно было просто вызвать этот класс и указать время вибрации, без копирования кода.
+
+🔧 Пример
+
+Создаём VibrationHelper.kt:
+
+package com.example.sprint14timer
+
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+
+object VibrationHelper {
+
+    // Универсальная функция
+    fun vibrate(context: Context, durationMs: Long = 300) {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = context.getSystemService(VibratorManager::class.java)
+            vibratorManager?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
+            } else {
+                @Suppress("DEPRECATION")
+                it.vibrate(durationMs)
+            }
+        }
+    }
+}
+
+✅ Как использовать
+
+В MainActivity, когда таймер завершился:
+
+VibrationHelper.vibrate(this, 500) // вибрация 500 мс
+
+
+Если нужно короткая вибрация:
+
+VibrationHelper.vibrate(this) // по умолчанию 300 мс
+
+
+Если хочешь длиннее:
+
+VibrationHelper.vibrate(this, 1000) // вибрация 1 секунда
+
+
+📌 То есть теперь ты не пишешь каждый раз код с Vibrator и VibratorManager, а просто вызываешь VibrationHelper.vibrate(...) и задаёшь время.
+
+❓Хочешь, я добавлю в этот класс ещё метод для паттернов вибрации (например: короткая-пауза-длинная), чтобы можно было задавать целые последовательности?
+
+Вы сказали:
+давай чуть позже, я хотел бы разобраться с предоставленной тобой информацией
+ChatGPT сказал:
+
+Конечно 👍 Отличный подход — сначала разобраться в текущем решении.
+
+Сейчас у тебя есть утилитный класс VibrationHelper, и его можно использовать в любом месте кода, просто вызывая:
+
+VibrationHelper.vibrate(this, 500) // вибрация 500 мс
+
+
+или
+
+VibrationHelper.vibrate(this) // короткая вибрация 300 мс по умолчанию
+
+
+Больше тебе не нужно в каждом месте копировать логику с Vibrator и проверками версии Android — всё уже инкапсулировано в одном месте.
+
+👉 Как освоишь — можно будет добавить расширения:
+
+вибрация по паттернам,
+
+настройка силы вибрации (там есть амплитуда),
+
+работа с повторяющимися вибрациями.
+
+Хочешь, я помогу составить список маленьких экспериментов с VibrationHelper, чтобы потренироваться?
+
+Вы сказали:
+о, про амплитуду я забыл. давай ее добавим в наш класс
+ChatGPT сказал:
+
+Отлично, что вспомнил 👌
+Да, у VibrationEffect можно указывать амплитуду (громкость/сила вибрации).
+
+📌 Важно:
+
+Амплитуда задаётся числом от 1 до 255 (DEFAULT_AMPLITUDE = -1 — значит «на усмотрение системы»).
+
+Работает только на Android 8.0 (API 26+). На старых версиях параметр игнорируется.
+
+Обновлённый VibrationHelper.kt
+package com.example.sprint14timer
+
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+
+object VibrationHelper {
+
+    /**
+     * Универсальная вибрация
+     * @param context - контекст для получения Vibrator
+     * @param durationMs - длительность вибрации в миллисекундах
+     * @param amplitude - сила вибрации (1..255, либо VibrationEffect.DEFAULT_AMPLITUDE)
+     */
+    fun vibrate(
+        context: Context,
+        durationMs: Long = 300,
+        amplitude: Int = VibrationEffect.DEFAULT_AMPLITUDE
+    ) {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = context.getSystemService(VibratorManager::class.java)
+            vibratorManager?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(VibrationEffect.createOneShot(durationMs, amplitude))
+            } else {
+                @Suppress("DEPRECATION")
+                it.vibrate(durationMs) // амплитуда не поддерживается
+            }
+        }
+    }
+}
+
+📝 Использование
+
+Обычная вибрация (по умолчанию):
+
+VibrationHelper.vibrate(this) 
+
+
+Сильная вибрация (например, 1000 мс с амплитудой 255):
+
+VibrationHelper.vibrate(this, 1000, 255)
+
+
+Средняя вибрация (500 мс, амплитуда 128):
+
+VibrationHelper.vibrate(this, 500, 128)
+
+
+👉 Так у тебя появляется полный контроль над длительностью и силой вибрации.
+
+Хочешь, я дополню класс ещё методами с разными предустановками (например, shortVibration(), strongVibration(), errorVibration())?
+
+Вы сказали:
+привет! хочу чтобы ты дополнил
+ChatGPT сказал:
+
+Привет 🙌 Отлично, давай сделаем VibrationHelper ещё удобнее — добавим готовые предустановки вибрации для разных случаев. Тогда можно будет писать что-то вроде:
+
+VibrationHelper.shortVibration(this)
+VibrationHelper.strongVibration(this)
+VibrationHelper.errorVibration(this)
+
+📦 Обновлённый VibrationHelper.kt
+package com.example.sprint14timer
+
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+
+object VibrationHelper {
+
+    fun vibrate(
+        context: Context,
+        durationMs: Long = 300,
+        amplitude: Int = VibrationEffect.DEFAULT_AMPLITUDE
+    ) {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = context.getSystemService(VibratorManager::class.java)
+            vibratorManager?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(VibrationEffect.createOneShot(durationMs, amplitude))
+            } else {
+                @Suppress("DEPRECATION")
+                it.vibrate(durationMs)
+            }
+        }
+    }
+
+    // --- 🎛 Предустановки ---
+
+    /** Короткая вибрация (быстрое уведомление) */
+    fun shortVibration(context: Context) {
+        vibrate(context, 150, 128)
+    }
+
+    /** Сильная вибрация (например, подтверждение действия) */
+    fun strongVibration(context: Context) {
+        vibrate(context, 600, 255)
+    }
+
+    /** Ошибка или предупреждение (короткая + длинная) */
+    fun errorVibration(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val vibrator = context.getSystemService(Vibrator::class.java)
+            vibrator?.vibrate(
+                VibrationEffect.createWaveform(
+                    longArrayOf(0, 150, 100, 400), // время: пауза, вибрация, пауза, вибрация
+                    -1 // без повтора
+                )
+            )
+        } else {
+            // для старых API просто длинная вибрация
+            vibrate(context, 500, 255)
+        }
+    }
+}
+
+✅ Использование
+
+В любом месте:
+
+VibrationHelper.shortVibration(this)   // короткая вибрация
+VibrationHelper.strongVibration(this)  // мощная вибрация
+VibrationHelper.errorVibration(this)   // вибрация "ошибка"
+
+
+👉 Теперь у тебя есть и универсальный метод vibrate(), и удобные готовые сценарии.
+
+Хочешь, я добавлю в класс ещё возможность делать повторяющуюся вибрацию (например, пока идёт таймер или пока пользователь не нажмёт кнопку)?
+
+Вы сказали:
+хочу
+ChatGPT сказал:
+
+Супер 💡 Тогда сделаем в VibrationHelper ещё метод для повторяющейся вибрации. Это пригодится, например, если нужно вибрировать, пока идёт какое-то событие (таймер, входящий вызов и т.д.).
+
+📦 Обновлённый VibrationHelper.kt
+package com.example.sprint14timer
+
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+
+object VibrationHelper {
+
+    fun vibrate(
+        context: Context,
+        durationMs: Long = 300,
+        amplitude: Int = VibrationEffect.DEFAULT_AMPLITUDE
+    ) {
+        val vibrator = getVibrator(context)
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(VibrationEffect.createOneShot(durationMs, amplitude))
+            } else {
+                @Suppress("DEPRECATION")
+                it.vibrate(durationMs)
+            }
+        }
+    }
+
+    /** Короткая вибрация (быстрое уведомление) */
+    fun shortVibration(context: Context) {
+        vibrate(context, 150, 128)
+    }
+
+    /** Сильная вибрация (например, подтверждение действия) */
+    fun strongVibration(context: Context) {
+        vibrate(context, 600, 255)
+    }
+
+    /** Ошибка или предупреждение (короткая + длинная) */
+    fun errorVibration(context: Context) {
+        val vibrator = getVibrator(context)
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(
+                    VibrationEffect.createWaveform(
+                        longArrayOf(0, 150, 100, 400), // пауза, вибрация, пауза, вибрация
+                        -1 // без повтора
+                    )
+                )
+            } else {
+                vibrate(context, 500, 255)
+            }
+        }
+    }
+
+    /** 🔁 Повторяющаяся вибрация (по паттерну) */
+    fun repeatingVibration(context: Context, pattern: LongArray, repeatIndex: Int = 0) {
+        val vibrator = getVibrator(context)
+        vibrator?.let {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                it.vibrate(
+                    VibrationEffect.createWaveform(pattern, repeatIndex)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                it.vibrate(pattern, repeatIndex)
+            }
+        }
+    }
+
+    /** ⏹ Остановка вибрации */
+    fun stopVibration(context: Context) {
+        val vibrator = getVibrator(context)
+        vibrator?.cancel()
+    }
+
+    // --- Вспомогательный метод ---
+    private fun getVibrator(context: Context): Vibrator? {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val manager = context.getSystemService(VibratorManager::class.java)
+            manager?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+    }
+}
+
+📝 Использование
+
+Повторяющаяся вибрация (короткая каждые полсекунды):
+
+val pattern = longArrayOf(0, 200, 300) 
+// 0мс пауза, 200мс вибрация, 300мс пауза → повтор
+
+VibrationHelper.repeatingVibration(this, pattern)
+
+
+Остановить:
+
+VibrationHelper.stopVibration(this)

@@ -1,0 +1,22 @@
+<EditText
+        android:id="@+id/inputValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/edit_text_input_value_hint"
+        android:inputType="numberDecimal"
+
+        android:imeOptions="actionDone"
+        android:singleLine="true"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/edit_text_background"
+        android:drawablePadding="@dimen/edit_text_convert_drawable_padding"
+        android:maxLength="255"
+        android:maxLines="1"
+        android:minHeight="36dp"
+        android:fontFamily="@font/ys_display_regular"
+        android:textColorHint="?attr/colorPrimaryVariant"
+        android:textColor="@color/black"
+        android:textCursorDrawable="@drawable/blue_cursor"
+        android:textSize="@dimen/edit_text_convert_size"
+        android:paddingStart="@dimen/edit_text_convert_padding"
+        android:paddingEnd="@dimen/edit_text_convert_padding" />

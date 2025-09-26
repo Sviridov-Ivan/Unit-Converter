@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Главная -->
+    <dimen name="layout_name_settings">4dp</dimen>
+    <dimen name="title_main_start_bottom">12dp</dimen>
+    <dimen name="title_main_top">10dp</dimen>
+    <dimen name="between_icon_and_text">4dp</dimen>
+    <dimen name="radius_corner_main_buttons">16dp</dimen>
+    <dimen name="between_buttons">8dp</dimen>
+    <dimen name="main_activity_button_text_size">22sp</dimen>
+
+
+    <!-- Конвертер + калькулятор-->
+    <dimen name="linear_padding">16dp</dimen>
+    <dimen name="linear_lay_margin_padding">4dp</dimen>
+    <dimen name="size_arrow_back_to_main">48dp</dimen>
+    <dimen name="size_text_convert_title">22sp</dimen>
+    <dimen name="text_convert_title_padding_left">16dp</dimen>
+    
+    <dimen name="edit_text_convert_drawable_padding">8.5dp</dimen>
+    <dimen name="edit_text_convert_size">22sp</dimen>
+    <dimen name="edit_text_convert_padding">16dp</dimen>
+
+    <dimen name="spinner_convert_padding">12dp</dimen>
+    <dimen name="spinner_convert_margin_top">12dp</dimen>
+    
+    <dimen name="converter_button_pressure_size">18sp</dimen>
+     
+    <dimen name="converter_result_margin_top">8dp</dimen>
+    <dimen name="converter_result_text_size">18sp</dimen>
+
+    <!-- Экран настроек-->
+    <dimen name="back_arrow_size">48dp</dimen>
+    <dimen name="main_text_size">22sp</dimen>
+    <dimen name="settings_text_view_left">16dp</dimen>
+    <dimen name="settings_image_view_right">12dp</dimen>
+    <dimen name="settings_image_view_top">19dp</dimen>
+    <dimen name="settings_image_view_bottom">18dp</dimen>
+    <dimen name="settings_text_size">16sp</dimen>
+
+    <!-- Экран НСХ-->
+    <dimen name="margin_start_end_activity_nsh">16dp</dimen>
+    <dimen name="margin_top_bottom_res_activity_nsh">8dp</dimen>
+
+
+</resources>
