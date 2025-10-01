@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.unitconverter.R
+import com.example.unitconverter.presentation.util.PlayerHelper
 import com.example.unitconverter.presentation.util.getDoubleOrError
 import kotlin.math.sqrt
 
@@ -44,6 +45,7 @@ class CalculationActivity : AppCompatActivity() {
 
         buttonCalculate.setOnClickListener {
             calculate()
+            dingOnClick() // запуск функции проигрывания снизу класса
         }
 
         val viewArrowBackToMainCalculator = findViewById<ImageView>(R.id.arrowBackToMainCalculator)
@@ -112,6 +114,15 @@ class CalculationActivity : AppCompatActivity() {
             listOf(10 to 2.5, 16 to 4.0, 25 to 6.0, 32 to 10.0, 40 to 16.0, 63 to 25.0, 80 to 35.0, 100 to 50.0)
         }
         return table.firstOrNull { current <= it.first }?.second?.toString() ?: ">50"
+    }
+
+    // запуск проигрывателя со звуками из приложения
+    private fun dingOnClick() {
+        if (PlayerHelper.isPlaying()) {
+            PlayerHelper.stop()
+        } else {
+            PlayerHelper.playRes(this, R.raw.calculator) // звук из raw
+        }
     }
 
     // Универсальная функция проверки и получения Double из EditText

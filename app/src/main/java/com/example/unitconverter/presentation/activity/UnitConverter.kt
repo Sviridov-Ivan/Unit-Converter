@@ -57,13 +57,13 @@ class UnitConverter : AppCompatActivity() {
         buttonConvert.setOnClickListener {
             convertPressure()
             VibrationHelper.strongVibration(this)
-            mediaPlayerOnClick()
+            dingOnClick() // запуск функции проигрывания снизу класса
         }
 
         buttonConvertTemperature.setOnClickListener {
             convertTemperatureClicked()
             VibrationHelper.strongVibration(this)
-            mediaPlayerOnClick()
+            dingOnClick() // запуск функции проигрывания снизу класса
         }
 
         val viewArrowBackToMain = findViewById<ImageView>(R.id.arrowBackToMainUnitConverter)
@@ -133,15 +133,15 @@ class UnitConverter : AppCompatActivity() {
         PlayerHelper.stop()// освобождаем трэк плейера при закрытии экрана
     }
 
-    private fun mediaPlayerOnClick() { // функция для использования плейера
-        val url = "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/ac/c7/d1/acc7d13f-6634-495f-caf6-491eccb505e8/mzaf_4002676889906514534.plus.aac.p.m4a"
-
-        if (PlayerHelper.isPlaying()) { // нажал первый раз — музыка заиграла, нажал второй — остановилась
+    private fun dingOnClick() { // запуск проигрывателя со звуками из приложения
+        if (PlayerHelper.isPlaying()) {
             PlayerHelper.stop()
         } else {
-            PlayerHelper.play(url)
+            PlayerHelper.playRes(this, R.raw.confirm) // звук из raw
         }
     }
+
+    
 
     companion object {
         const val GRAVITY = 9.80665

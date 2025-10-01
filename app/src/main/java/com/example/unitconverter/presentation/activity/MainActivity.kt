@@ -12,6 +12,7 @@ import com.example.unitconverter.presentation.activity.NSHActivity
 import com.example.unitconverter.R
 import com.example.unitconverter.presentation.activity.SettingsActivity
 import com.example.unitconverter.presentation.activity.UnitConverter
+import com.example.unitconverter.presentation.util.PlayerHelper
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,24 +82,37 @@ class MainActivity : AppCompatActivity() {
         buttonConverter.setOnClickListener {
             val converterIntent = Intent(this, UnitConverter::class.java)
             startActivity(converterIntent)
+            dingOnClick() // запуск функции проигрывания снизу класса
         }
 
         //Реализация перехода на экран Немного электрики
         buttonCalculator.setOnClickListener {
             val calcIntent = Intent(this, CalculationActivity::class.java)
             startActivity(calcIntent)
+            dingOnClick() // запуск функции проигрывания снизу класса
         }
 
         //Реализация перехода на экран НСХ
         buttonNsh.setOnClickListener {
             val nshIntent = Intent(this, NSHActivity::class.java)
             startActivity(nshIntent)
+            dingOnClick() // запуск функции проигрывания снизу класса
         }
 
         //Реализация перехода на экран Настройки
         buttonSettings.setOnClickListener {
             val settingsIntent = Intent(this, SettingsActivity::class.java)
             startActivity(settingsIntent)
+            dingOnClick() // запуск функции проигрывания снизу класса
+        }
+    }
+
+    // запуск проигрывателя со звуками из приложения
+    private fun dingOnClick() {
+        if (PlayerHelper.isPlaying()) {
+            PlayerHelper.stop()
+        } else {
+            PlayerHelper.playRes(this, R.raw.main) // звук из raw
         }
     }
 }

@@ -18,6 +18,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.unitconverter.presentation.adapter.NSHAdapter
 import com.example.unitconverter.domain.model.NSHPoint
 import com.example.unitconverter.R
+import com.example.unitconverter.presentation.util.PlayerHelper
+import com.example.unitconverter.unit.VibrationHelper
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.Entry
@@ -197,6 +199,11 @@ class NSHActivity : AppCompatActivity() {
         viewArrowBackToMain.setOnClickListener {
             finish() // закрываю текущую активность
         }
+
+        graph.setOnClickListener {
+            VibrationHelper.strongVibration(this)
+            mediaPlayerOnClick()
+        }
     }
 
     private fun setupSpinnerListener() {
@@ -275,5 +282,15 @@ class NSHActivity : AppCompatActivity() {
 
         //обновляем таблицу
         nshAdapter.updateData(data)
+    }
+
+    private fun mediaPlayerOnClick() { // функция для использования плейера с источником музыки из сети
+        val url = "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/ac/c7/d1/acc7d13f-6634-495f-caf6-491eccb505e8/mzaf_4002676889906514534.plus.aac.p.m4a"
+
+        if (PlayerHelper.isPlaying()) { // нажал первый раз — музыка заиграла, нажал второй — остановилась
+            PlayerHelper.stop()
+        } else {
+            PlayerHelper.playUrl(url)
+        }
     }
 }
