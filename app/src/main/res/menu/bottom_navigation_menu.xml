@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/converterFragment"
+        android:icon="@drawable/converter_icon"
+        android:title="@string/converter" />
+
+    <item
+        android:id="@+id/calculatorFragment"
+        android:icon="@drawable/electric_icon"
+        android:title="@string/calculator" />
+
+    <item
+        android:id="@+id/nshFragment"
+        android:icon="@drawable/nsh_icon"
+        android:title="@string/nsh" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/settings_icon"
+        android:title="@string/settings_button" />
+
+</menu>

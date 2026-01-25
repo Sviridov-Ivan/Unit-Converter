@@ -1,9 +1,9 @@
 <resources>
     <!-- Основной экран -->
     <string name="app_name">CMIaA professionals</string>
-    <string name="converter">Конвертер давления и температуры</string>
-    <string name="calculator">Немного электрики</string>
-    <string name="nsh">НСХ для датчиков температуры</string>
+    <string name="converter">Конвертер</string>
+    <string name="calculator">Электрика</string>
+    <string name="nsh">НСХ для ДТ</string>
     <string name="settings">Настройки</string>
     <string name="main_version">v1.0.0</string>
 
@@ -84,4 +84,8 @@
 
     <!-- Content description -->
     <string name="arrow_back_content_description">Стрелка для возврата на предыдущий экран</string>
+
+    <!-- Tabs for MediaActivity (Медиатека)-->
+    <string name="tab_pressure_converter">ДАВЛЕНИЕ</string>
+    <string name="tab_temperature_converter">ТЕМПЕРАТУРА</string>
 </resources>

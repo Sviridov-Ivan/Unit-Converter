@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/converterLayout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSecondary"
+    android:orientation="vertical"
+    tools:context="com.example.unitconverter.converter.ui.ConverterFragment"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Медиатека + возврат -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/layout_name_settings"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="@dimen/layout_name_settings"
+        android:paddingTop="@dimen/layout_name_settings"
+        android:paddingRight="@dimen/layout_name_settings"
+        android:paddingBottom="@dimen/layout_name_settings">
+
+        <TextView
+            style="@style/TextViewSettingsStyle"
+            android:fontFamily="@font/ys_display_medium"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="12dp"
+            android:paddingTop="10dp"
+            android:text="@string/title_converter"
+            android:textSize="@dimen/main_text_size" />
+    </LinearLayout>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/section_margin"
+        android:layout_marginRight="@dimen/section_margin"
+        android:background="?attr/colorSecondary"
+        app:tabTextAppearance="@style/TabTextStyle"
+        app:tabRippleColor="@color/light_gray"
+        app:tabTextColor="?attr/colorOnSecondary"
+        app:tabSelectedTextColor="?attr/colorOnSecondary"
+        app:tabIndicatorColor="?attr/colorOnSecondary"
+        app:tabMode="fixed"/>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
