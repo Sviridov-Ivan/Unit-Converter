@@ -51,6 +51,7 @@ class ConverterFragment : Fragment() {
             when (position) {
                 0 -> tab.text = getString(R.string.tab_pressure_converter)
                 1 -> tab.text = getString(R.string.tab_temperature_converter)
+                2 -> tab.text = getString(R.string.tab_current_converter) // новая вкладка
             }
         }
         tabMediator.attach()

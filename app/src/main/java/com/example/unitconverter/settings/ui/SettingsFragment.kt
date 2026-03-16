@@ -14,13 +14,15 @@ import com.example.unitconverter.sharing.data.ExternalNavigatorImpl
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.getValue
 
-class SettingsFragment : Fragment() {
+class SettingsFragment() : Fragment() {
 
     private val viewModel: SettingsViewModel by viewModel() // vieModel через SearchModule.kt с исп.Koin
 
     private lateinit var navigator: ExternalNavigatorImpl // для связи с ExternalNavigatorImpl
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
+
+    
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -45,7 +47,9 @@ class SettingsFragment : Fragment() {
         navigator = ExternalNavigatorImpl(requireContext())
 
         // Обработчики кнопок через ViewModel
-        binding.shareLinearLayout.setOnClickListener { viewModel.onShareAppClicked() }
+        binding.shareLinearLayout.setOnClickListener {
+            viewModel.onShareAppClicked()
+        }
         binding.supportLinearLayout.setOnClickListener { viewModel.onSupportClicked() }
         binding.agreementLinearLayout.setOnClickListener { viewModel.onTermsClicked() }
 

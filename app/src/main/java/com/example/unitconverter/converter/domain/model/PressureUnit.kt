@@ -8,7 +8,8 @@ enum class PressureUnit(val toPsacal: Double, val displayName: String) {
     MM_H2O(9.80665, "мм вод.ст."),
     PSI(6894.757, "psi"),
     KG_CM2(98066.5, "кгс/см²"),
-    KG_M2(9.80665, "кг/м²");
+    KG_M2(9.80665, "кг/м²"),
+    KILOPASCAL(1000.0,"кПа");
 
     companion object {
         fun fromDisplayName(name: String): PressureUnit? = values().find { it.displayName == name }

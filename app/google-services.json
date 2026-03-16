@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "645860812378",
+    "project_id": "unitconverter-6c254cbe",
+    "storage_bucket": "unitconverter-6c254cbe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:645860812378:android:d5a6bc84c609a6d6775a63",
+        "android_client_info": {
+          "package_name": "com.example.unitconverter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmEa-UQiXpSOhVOJiRHDoRl-gjRkE7BT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

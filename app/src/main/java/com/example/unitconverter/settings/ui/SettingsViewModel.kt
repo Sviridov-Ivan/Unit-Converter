@@ -7,10 +7,13 @@ import com.example.unitconverter.settings.domain.interactor.SettingsInteractor
 import com.example.unitconverter.sharing.domain.interactor.SharingInteractor
 import com.example.unitconverter.sharing.domain.model.EmailData
 import com.example.unitconverter.util.SingleLiveEvent
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.analytics.logEvent
 
 class SettingsViewModel(
     private val sharingInteractor: SharingInteractor,
-    private val settingsInteractor: SettingsInteractor
+    private val settingsInteractor: SettingsInteractor,
+    private val analytics: FirebaseAnalytics // для сбора аналитики
 ) : ViewModel() {
 
     // Тема
@@ -39,6 +42,10 @@ class SettingsViewModel(
 
     fun onShareAppClicked() {
         shareAppEvent.value = sharingInteractor.getShareAppLink()
+        analytics.logEvent("somebody_share") {
+            param("link", 123)
+        }
+
     }
 
     fun onTermsClicked() {
