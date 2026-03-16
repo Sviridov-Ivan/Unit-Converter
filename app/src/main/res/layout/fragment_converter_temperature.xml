@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/converterTemperatureLayout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Температура -->
+    <EditText
+        android:layout_marginTop="36dp"
+        android:id="@+id/inputTemperature"
+        android:hint="@string/converter_edit_text_temp_hint"
+        android:importantForAutofill="no"
+        style="@style/ConvertEditTextStyle"/>
+
+    <Spinner
+        android:id="@+id/spinnerFromTemperature"
+        android:entries="@array/temperature_units"
+        style="@style/ConvertSpinner" />
+
+    <Spinner
+        android:id="@+id/spinnerToTemperature"
+        android:entries="@array/temperature_units"
+        style="@style/ConvertSpinner" />
+
+    <Button
+        android:id="@+id/buttonConvertTemperature"
+        android:text="@string/converter_button_temperature_text"
+        app:backgroundTint="@null"
+        style="@style/ConvertButton"/>
+
+    <TextView
+        android:id="@+id/textViewTemperatureResult"
+        android:text="@string/converter_result_text"
+        style="@style/ConvertResult"/>
+
+    <!-- Разделитель -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@android:color/darker_gray"
+        android:layout_marginVertical="12dp"
+        android:layout_marginStart="@dimen/edit_text_convert_padding"
+        android:layout_marginEnd="@dimen/edit_text_convert_padding" />
+
+</LinearLayout>

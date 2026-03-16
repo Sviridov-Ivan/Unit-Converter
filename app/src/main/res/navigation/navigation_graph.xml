@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_graph"
+    app:startDestination="@id/converterFragment">
+
+    <fragment
+        android:id="@+id/converterFragment"
+        android:name="com.example.unitconverter.converter.ui.ConverterFragment"
+        android:label="fragment_converter"
+        tools:layout="@layout/fragment_converter" />
+    <fragment
+        android:id="@+id/calculatorFragment"
+        android:name="com.example.unitconverter.calculator.ui.CalculatorFragment"
+        android:label="CalculatorFragment"
+        android:layout="@layout/fragment_electric_calculator"/>
+    <fragment
+        android:id="@+id/nshFragment"
+        android:name="com.example.unitconverter.nsh.ui.NshFragment"
+        android:label="NshFragment"
+        android:layout="@layout/fragment_nsh"/>
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.unitconverter.settings.ui.SettingsFragment"
+        android:label="SettingsFragment"
+        android:layout="@layout/fragment_settings"/>
+</navigation>

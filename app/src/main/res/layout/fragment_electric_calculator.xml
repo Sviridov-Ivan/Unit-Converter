@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/calculatorLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context="com.example.unitconverter.calculator.ui.CalculatorFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Возврат -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/linear_lay_margin_padding"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/linear_lay_margin_padding"
+            android:paddingTop="@dimen/linear_lay_margin_padding"
+            android:paddingRight="@dimen/linear_lay_margin_padding"
+            android:paddingBottom="@dimen/linear_lay_margin_padding">
+
+            <TextView
+                style="@style/TextViewConvertStyle"
+                android:fontFamily="@font/ys_display_medium"
+                android:paddingBottom="12dp"
+                android:paddingTop="10dp"
+                android:paddingLeft="@dimen/text_convert_title_padding_left"
+                android:paddingRight="@dimen/text_convert_title_padding_left"
+                android:text="@string/title_electric_calculator" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/inputPower"
+            android:hint="@string/electric_calculator_input_power"
+            android:importantForAutofill="no"
+            style="@style/ConvertEditTextStyle" />
+
+        <Spinner
+            android:id="@+id/spinnerPhase"
+            android:entries="@array/phase_types"
+            style="@style/ConvertSpinner" />
+
+        <Spinner
+            android:id="@+id/spinnerMaterial"
+            android:entries="@array/material_types"
+            style="@style/ConvertSpinner"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/inputCos"
+            android:hint="@string/electric_calculator_input_cos"
+            android:importantForAutofill="no"
+            android:layout_marginTop="16dp"
+            style="@style/ConvertEditTextStyle" />
+
+        <Button
+            android:id="@+id/buttonCalculate"
+            android:text="@string/electric_calculator_count_text"
+            app:backgroundTint="@null"
+            style="@style/ConvertButton" />
+
+        <TextView
+            android:id="@+id/resultView"
+            android:text="@string/electric_calculator_result_text"
+            style="@style/ConvertResult" />
+
+    </LinearLayout>
+</ScrollView>
