@@ -18,7 +18,7 @@ fun UnitConverterTheme(
             primary = colorResource(R.color.blue),
             onPrimary = colorResource(R.color.white),
             secondary = colorResource(R.color.white),
-            onSecondary = colorResource(R.color.black),
+            onSecondary = colorResource(R.color.white),
             surface = colorResource(R.color.light_gray),
             background = colorResource(R.color.black)
         )

@@ -1,6 +1,7 @@
 package com.example.unitconverter.maComposable.ui
 
 import android.content.res.Configuration
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -25,6 +26,7 @@ import com.example.unitconverter.R
 import com.example.unitconverter.maComposable.presentation.CurrentConverterState
 import com.example.unitconverter.maComposable.presentation.CurrentConverterViewModel
 import com.example.unitconverter.maComposable.ui.theme.UnitConverterTheme
+import androidx.compose.material3.CardDefaults
 
 @Composable
 fun CurrentConverterScreen(
@@ -110,9 +112,16 @@ fun RangeCard(
     onMinChange: (String) -> Unit,
     onMaxChange: (String) -> Unit
 ) {
-    Card {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.background),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.onSecondary
+        )
+    ) {
         Column(Modifier.padding(16.dp)) {
-            Text(stringResource(R.string.sensor_range), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sensor_range), style = MaterialTheme.typography.titleLarge)
 
             Spacer(Modifier.height(8.dp))
 
@@ -141,11 +150,18 @@ fun PhysicalToCurrentCard(
     result: String,
     onValueChange: (String) -> Unit
 ) {
-    Card {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.background),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.onSecondary
+        )
+        ) {
         Column(Modifier.padding(16.dp)) {
 
             Text(stringResource(R.string.from_phys_to_ma),
-                style = MaterialTheme.typography.titleMedium)
+                style = MaterialTheme.typography.titleLarge)
 
             Spacer(Modifier.height(8.dp))
 
@@ -174,11 +190,18 @@ fun CurrentToPhysicalCard(
     result: String,
     onValueChange: (String) -> Unit
 ) {
-    Card {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.background),
+        border = BorderStroke(
+            width = 1.dp,
+            color = MaterialTheme.colorScheme.onSecondary
+        )
+    ) {
         Column(Modifier.padding(16.dp)) {
 
             Text(stringResource(R.string.from_ma_to_phys),
-                style = MaterialTheme.typography.titleMedium)
+                style = MaterialTheme.typography.titleLarge)
 
             Spacer(Modifier.height(8.dp))
 
